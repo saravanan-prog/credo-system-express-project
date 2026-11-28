@@ -1,14 +1,28 @@
 import express from 'express'
 const userRoute = express.Router()
-import userModel from '../models/user.mode.json' with {type:'json'}
 
+
+var userList = [
+    {
+        userid :1,
+        userName : "saravanan",
+        email:"saravanan@gmail.com",
+        phone: 9122585648
+    },
+    {
+        userid :2,
+        userName : "Rajesh",
+        email:"rajesh@gmail.com",
+        phone: 8122484898
+    }
+]
 
 userRoute.get('/',(req,res)=>{
 
     const response = {
         statusCode:200,
         statusMessage:"success",
-        data: userModel
+        data: userList
     }
 
     res.send(response)
@@ -18,7 +32,7 @@ userRoute.get('/',(req,res)=>{
 
     const { id } = req.query
 
-    const fetchUser = userModel.filter(value => value.id === id)
+    const fetchUser = userList.filter(value => value.id === id)
     
     const response = {
         statusCode:200,
@@ -33,7 +47,7 @@ userRoute.get('/:userId',(req,res)=>{
 
     const { userId } = req.params
 
-    const fetchUser = userModel.filter(value => value.id === userId )
+    const fetchUser = userList.filter(value => value.id === userId )
     
     const response = {
         statusCode:200,
@@ -47,7 +61,7 @@ userRoute.get('/:userId',(req,res)=>{
 userRoute.post('/add-user',(req,res)=>{
     const user = req.body
     
-    userModel.push(user)
+    userList.push(user)
     const response = {
         statusCode:201,
         statusMessage:"created",
@@ -59,13 +73,13 @@ userRoute.post('/add-user',(req,res)=>{
         
 })
 
-userRoute.put('/modify-user',(req,res)=>{
+userRoute.put('/modify-user/:userId',(req,res)=>{
 
     const { userId } = req.params
     const modifiedPayload = req.body
     
-    const updatedUserList = userModel.map((user) => {
-        if(userModel.id == userId)
+    const updatedUserList = userList.map((user) => {
+        if(user.id == userId)
             user = modifiedPayload
 
         return product
@@ -84,7 +98,7 @@ userRoute.put('/modify-user',(req,res)=>{
 userRoute.delete('/remove-user/:userId',(req,res)=>{
 
     const {userId} = req.params
-    const filteredUserList =  userModel.filter((value.id != produtId))
+    const filteredUserList =  userList.filter((value.id != produtId))
     userModel = []
     userModel = filteredUserList
    const response = {

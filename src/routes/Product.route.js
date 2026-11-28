@@ -1,15 +1,28 @@
 import express from 'express'
 const productRoute = express.Router()
-import productModel from '../models/product.model.json' with {type:'json'}
 
-
+var products = [
+    {
+        "id":1,
+        "productName" : "apple"
+    },
+    {
+        "id":2,
+        "productName" : "orage"
+    },
+    {
+        "id":3,
+        "productName" : "pineapple"
+    }
+]
 
 productRoute.get('/',(req,res)=>{
 
     const response = {
         statusCode:200,
         statusMessage:"success",
-        data: productModel
+        data:  products
+
     }
 
     res.send(response)
@@ -19,7 +32,7 @@ productRoute.get('/',(req,res)=>{
 
     const { id } = req.query
 
-    const findProduct = productModel.filter(value => value.id === id)
+    const findProduct = products.filter(value => value.id === id)
     
     const response = {
         statusCode:200,
@@ -34,7 +47,7 @@ productRoute.get('/:produtId',(req,res)=>{
 
     const { produtId } = req.params
 
-    const findProduct = productModel.filter(value => value.id === produtId )
+    const findProduct = products.filter(value => value.id === produtId )
     
     const response = {
         statusCode:200,
@@ -46,9 +59,11 @@ productRoute.get('/:produtId',(req,res)=>{
 })
 
 productRoute.post('/add-Products',(req,res)=>{
-    const product = req.body
+
+    const payload = req.body
     
-    productModel.push(product)
+    products.push(payload)
+
     const response = {
         statusCode:201,
         statusMessage:"created",
@@ -60,19 +75,19 @@ productRoute.post('/add-Products',(req,res)=>{
         
 })
 
-productRoute.put('/modify-product',(req,res)=>{
+productRoute.put('/modify-product/:id',(req,res)=>{
 
-    const {produtId} = req.params
+    const {id} = req.params
     const modifiedPayload = req.body
     
-    const updatedProduct = productModel.map((product) => {
-        if(product.id == produtId)
+    const updatedProduct = products.map((product) => {
+        if(product.id == id)
             product = modifiedPayload
 
         return product
     }) 
-    productModel = []    
-    productModel = updatedProduct
+    products = []    
+    products = updatedProduct
     const response = {
         statusCode:201,
         statusMessage:"created",
@@ -85,9 +100,9 @@ productRoute.put('/modify-product',(req,res)=>{
 productRoute.delete('/remove-product/:id',(req,res)=>{
 
     const {produtId} = req.params
-    const afterDeleteProductList =  productModel.filter((value.id != produtId))
-    productModel = []
-    productModel = afterDeleteProductList
+    const afterDeleteProductList =  products.filter((value.id != produtId))
+    products = []
+    products = afterDeleteProductList
    const response = {
         statusCode:200,
         statusMessage:"ok",
