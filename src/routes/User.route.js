@@ -1,6 +1,6 @@
 import express from 'express'
 const userRoute = express.Router()
-import userModel from '../models/user.mode.json' with {type:'json'}
+
 
 
 userRoute.get('/',(req,res)=>{
