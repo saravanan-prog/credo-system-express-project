@@ -1,5 +1,6 @@
 import express from 'express'
 const userRoute = express.Router()
+import userModel from '../models/User.model'
 
 
 
