@@ -13,6 +13,7 @@ const PORT = process.env.PORT   /* Read from enviroment variables */
 
 /* Router Middleware */
 app.use('/products',productRoute)
+app.use('/users',userRoute)
 
 app.listen(PORT,()=>{
     console.log("Your server is ready",PORT)
