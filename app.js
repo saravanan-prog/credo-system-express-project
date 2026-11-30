@@ -12,6 +12,8 @@ const PORT = 8080
 
 /* Router Middleware */
 app.use('/products',productRoute)
+app.use('/users',userRoute)
+
 
 app.listen(PORT,()=>{
     console.log("Your server is ready",PORT)
