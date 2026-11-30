@@ -1,4 +1,4 @@
-import { addProductService, getAllProductService, getProductService, updateProductSerice } from "../service/Product.service"
+import { addProductService, getAllProductService, getProductService, removeproductService, updateProductSerice } from "../service/Product.service"
 
 export const getAllProducts = (req,res) => {
 
@@ -52,6 +52,19 @@ export const modifyProduct = (req,res) => {
         statusCode:201,
         statusMessage:"created",
         data: data
+    }
+
+    res.send(response)
+}
+
+export const removeProduct = (req,res)=>{
+
+   const {produtId} = req.params
+   const removedProduct = removeproductService(produtId)
+   const response = {
+        statusCode:200,
+        statusMessage:"ok",
+        data: removedProduct
     }
 
     res.send(response)

@@ -25,3 +25,10 @@ export const updateProductSerice = (productId,payload) => {
     return productModel
     
 }
+
+export const removeproductService = (productId) => {
+
+    return   productModel.filter((value.productId != productId))
+    
+    
+}
