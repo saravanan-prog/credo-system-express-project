@@ -31,9 +31,13 @@ app.use(addEntryTime)
 app.use(loggerMiddleware)
 
 
-/* Router Middleware */
+/* Router Middleware - Mounting*/
 app.use('/auth/',authRouter)
 app.use('/dashboard',DashboardRoute)
+
+
+
+
 
 app.listen(PORT,()=>{
     console.log("Your server is ready",PORT)

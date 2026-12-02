@@ -3,8 +3,7 @@ const DashboardRoute = express.Router()
 import { walletcontroller } from '../controller/Dashboard.controller.js'
 import verifyToken from '../middleware/verifyToken.js'
 
-console.log("Dashboard route working")
-
+/* Route-level Middleware - verifyToken **/
 DashboardRoute.get('/wallet',verifyToken, walletcontroller )
 
 
