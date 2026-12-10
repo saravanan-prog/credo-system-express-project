@@ -1,12 +1,11 @@
-import express from 'express'
-import dotenv from 'dotenv'
-import productRoute from './src/routes/product.route.js'
-import userRoute from './src/routes/User.route.js'
 
+import express from 'express'
+import 'dotenv/config';
+import productRoute from './src/routes/product.route.js'
+import { dbConnection } from './src/config/db.js'
 
 const app = express()
 app.use(express.json())
-dotenv.config()
 
 
 const PORT = process.env.PORT   /* Read from enviroment variables */

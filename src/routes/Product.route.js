@@ -7,7 +7,7 @@ import {
     insertProduct,
     modifyProduct,
     removeProduct
-} from '../controller/Product.controller'
+} from '../controller/Product.controller.js'
 
 productRoute.get('/',getAllProducts)
 productRoute.get('/:produtId',getProduct)

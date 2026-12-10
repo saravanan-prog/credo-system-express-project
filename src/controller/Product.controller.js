@@ -1,4 +1,4 @@
-import { addProductService, getAllProductService, getProductService, removeproductService, updateProductSerice } from "../service/Product.service"
+import { addProductService, getAllProductService, getProductService, removeproductService, updateProductSerice } from "../service/Product.service.js"
 
 export const getAllProducts = (req,res) => {
 

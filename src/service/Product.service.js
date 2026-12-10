@@ -1,4 +1,4 @@
-import productModel from '../models/Product.model.json'
+import productModel from '../models/Product.model.json' with {type:"json"}
 
 export const getAllProductService = () => {
     return productModel
