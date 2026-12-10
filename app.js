@@ -36,6 +36,26 @@ app.use('/auth/',authRouter)
 app.use('/dashboard',DashboardRoute)
 
 
+// 404 middleware (Unknown routes)
+app.use((req, res, next) => {
+
+    var error = {}
+    error.statusCode = 404;
+    error.message = "Invalid Route"
+    next(error);
+
+});
+
+
+// Error middleware
+app.use((err, req, res, next) => {
+    const statusCode = err.statusCode || 500;
+    res.status(statusCode).json({
+        success: false,
+        message: err.message
+    });
+
+});
 
 
 
