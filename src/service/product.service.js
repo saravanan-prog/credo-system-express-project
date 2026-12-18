@@ -2,8 +2,14 @@ import productModel from "../models/Product.model.js"
 
 export const getallProductService = async () => {
 
-    return  await productModel.find().select("-_id -__v").skip(4)
-
+    try{
+         return  await productModel
+                       .find()
+                       .select("-_id -__v")
+    }
+    catch(error){
+        return error
+    }
 }
 
 export const addProductService = async (product) => {
@@ -14,7 +20,23 @@ export const addProductService = async (product) => {
         productQty  : product.qty
     }
 
-    return await productModel.create(productData)
+    return await 
+            productModel
+            .create(productData)
     
     
+}
+
+export const findProductServce = async (price) => {
+
+   let count = await productModel.countDocuments({"productName":"apple"})
+   let productCount = await productModel.countDocuments()
+
+   console.log("appleCount===>",count)
+   console.log("total product===>",productCount)
+
+   return  await productModel
+            .where("productprice")
+            .gt(price)   
+
 }

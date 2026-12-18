@@ -1,9 +1,15 @@
 import express from 'express'
-import { getAllProduct,addProduct } from '../controller/product.controller.js'
+import { 
+    getAllProduct,
+    addProduct,
+    findProduct
+
+} from '../controller/product.controller.js'
 
 const productRoute = express.Router()
 
 productRoute.get("/",getAllProduct)
 productRoute.post("/add-product",addProduct)
+productRoute.get("/findByProduct",findProduct)
 
 export default productRoute
