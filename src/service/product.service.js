@@ -8,35 +8,41 @@ export const getallProductService = async () => {
                        .select("-_id -__v")
     }
     catch(error){
-        return error
+        throw error
     }
 }
 
 export const addProductService = async (product) => {
-    console.log("Add product service reached...")
-    const productData = {
-        productName : product.name,
-        productprice: product.price,
-        productQty  : product.qty
-    }
+   
+    try{
+        const productData = {
+            productName : product.name,
+            productprice: product.price,
+            productQty  : product.qty
+        }
 
-    return await 
-            productModel
-            .create(productData)
-    
-    
+        return await productModel
+                        .create(productData)
+
+    }
+    catch(error){   
+       throw error
+    }   
+
 }
 
-export const findProductServce = async (price) => {
+export const searchProductService = async (productname) => {
+    try {
+        const product =  await productModel
+                            .find()
+                            .where("productName")
+                            .equals(productname)
+        
+        return product;
+    }
 
-   let count = await productModel.countDocuments({"productName":"apple"})
-   let productCount = await productModel.countDocuments()
-
-   console.log("appleCount===>",count)
-   console.log("total product===>",productCount)
-
-   return  await productModel
-            .where("productprice")
-            .gt(price)   
+    catch(error){
+       throw error
+    }
 
 }

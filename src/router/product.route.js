@@ -10,6 +10,6 @@ const productRoute = express.Router()
 
 productRoute.get("/",getAllProduct)
 productRoute.post("/add-product",addProduct)
-productRoute.get("/findByProduct",findProduct)
+productRoute.get("/search-product",searchProduct)
 
 export default productRoute
