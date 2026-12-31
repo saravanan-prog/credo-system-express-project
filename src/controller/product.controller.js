@@ -1,15 +1,19 @@
 import { 
         getallProductService,
         addProductService,
-        searchProductService
+        searchProductService,
+        productDashboardService
     }  from '../service/product.service.js'
 
 export const getAllProduct = async (req,res) => {
     
     try{
 
-        const productlist = await getallProductService()
+       const page = Number(req.query.page) || 1
 
+
+
+        const productlist = await getallProductService(page)
         const response = {
             statusCode : 200,
             statusMessage:"scuccess",
@@ -17,6 +21,9 @@ export const getAllProduct = async (req,res) => {
         }
 
         res.status(200).send(response)
+
+
+
     }   
     catch(error){
         res.status(400).send(error.message)
@@ -82,5 +89,24 @@ export const searchProduct = async (req,res) => {
             statusMessage: "failed",
             message: error.message
         });
+    }
+}
+
+
+export const productDashboard = async (req,res) => {
+    try{
+        console.log("controller reached")
+        const totalProducts = await productDashboardService()
+
+         const response = {
+            statusCode: 200,
+            statusMessage: "success",
+            totalProducts: totalProducts
+        };
+
+        res.status(200).send(response);
+    }
+    catch(error){
+        res.send(error)
     }
 }

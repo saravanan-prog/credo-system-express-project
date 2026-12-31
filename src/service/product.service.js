@@ -1,11 +1,17 @@
 import productModel from "../models/Product.model.js"
 
-export const getallProductService = async () => {
+export const getallProductService = async (page) => {
+    const limit = 5
+    const skip = (page - 1) * limit
 
     try{
          return  await productModel
                        .find()
-                       .select("-_id -__v")
+                       .skip(skip)
+                       .limit(limit)
+                       .select("title price rating")
+                       
+                      
     }
     catch(error){
         throw error
@@ -45,4 +51,19 @@ export const searchProductService = async (productname) => {
        throw error
     }
 
+}
+
+export const productDashboardService = async () => {
+    try{
+        console.log("Service file reached")
+
+        const count = await productModel.countDocuments()
+       
+        return {
+            "totalProduct" : count
+        }
+    }
+    catch(error){
+       throw error
+    }
 }
