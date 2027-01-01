@@ -2,7 +2,8 @@
 import express from 'express'
 import 'dotenv/config';
 import { dbConnection } from './src/config/db.js'
-import productRoute from './src/router/product.route.js';
+
+import studentRouter from './src/router/StudentRoute.js'
 
 
 const app = express()
@@ -10,7 +11,7 @@ app.use(express.json())
 const PORT = process.env.PORT || 8000
 
 
-app.use("/products",productRoute)
+app.use("/students",studentRouter)
 
 
 
